@@ -24,6 +24,25 @@ import java.util.function.Consumer;
 /**
  * A {@link DataOutput} that writes a {@link String} that can be consumed by {@link StringDataInput}.
  * The factory is typically given a {@link StringBuilder#append(String)} which is filled as stuff is written.
+ * <p>
+ * The stream carries no type tags. Read the values in the same order and with the same types as they were written.
+ * <ul>
+ *     <li>A boolean occupies one character ({@code 1} for true or {@code 0} for false).
+ *     A char is written literally, even when it is a comma. Neither requires a separator after it.</li>
+ *     <li>Integers are written as signed decimal text. Floats are widened to doubles.
+ *     Double values use {@link Double#toString(double)} with every {@code .0} removed.</li>
+ *     <li>{@code writeUTF}, {@code writeChars} and {@code writeBytes} escape each comma as {@code \,}
+ *     and each backslash as {@code \\}.</li>
+ * </ul>
+ * A number or string is followed by a comma only if another value is written.
+ * For example, the following calls produce {@code 1X42,a\,b\\c,0}.
+ * <pre>{@code
+ * output.writeBoolean(true);
+ * output.writeChar('X');
+ * output.writeInt(42);
+ * output.writeUTF("a,b\\c");
+ * output.writeBoolean(false);
+ * }</pre>
  */
 final class StringDataOutput implements DataOutput {
 
