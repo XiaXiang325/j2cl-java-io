@@ -132,15 +132,18 @@ final class StringDataOutput implements DataOutput {
     public void writeUTF(final String s) {
         Objects.requireNonNull(s, "string");
 
-        this.writeString(s.replace("\\", "\\\\")
-                .replace(",", "\\,"),
-            true);
+        this.writeString(
+            StringDataInputDataOutput.DELIMITER_SEPARATED_VALUES_KIND.escape(s),
+            true // separatorRequiredAfter
+        );
     }
 
     private void writeString(final String s,
                              final boolean separatorRequiredAfter) {
         if (this.separatorRequired) {
-            this.output.accept(",");
+            this.output.accept(
+                StringDataInputDataOutput.DELIMITER_SEPARATED_VALUES_KIND.toString()
+            );
         }
         this.separatorRequired = separatorRequiredAfter;
 
