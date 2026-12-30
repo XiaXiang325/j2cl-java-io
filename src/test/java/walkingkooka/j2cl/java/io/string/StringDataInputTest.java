@@ -19,15 +19,15 @@ package walkingkooka.j2cl.java.io.string;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
-import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class StringDataInputTest implements ClassTesting2<StringDataInput>, ToStringTesting {
+public final class StringDataInputTest implements PackagePrivateClassTesting<StringDataInput>,
+    ToStringTesting {
 
     @Test
     public void testNullSourceFails() {
@@ -293,15 +293,10 @@ public final class StringDataInputTest implements ClassTesting2<StringDataInput>
         this.toStringAndCheck(data, "");
     }
 
-    // ClassTesting2....................................................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<StringDataInput> type() {
         return StringDataInput.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 }
