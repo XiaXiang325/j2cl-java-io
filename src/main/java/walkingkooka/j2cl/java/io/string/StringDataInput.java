@@ -17,7 +17,6 @@
 
 package walkingkooka.j2cl.java.io.string;
 
-import walkingkooka.InvalidCharacterException;
 import walkingkooka.text.CharSequences;
 
 import java.io.DataInput;
@@ -176,79 +175,47 @@ final class StringDataInput implements DataInput {
         return text;
     }
 
-    private String readString() {
+    private String readString() throws IOException {
         int offset = this.offset;
         final String source = this.source;
         final int end = source.length();
+        final StringBuilder text = new StringBuilder();
 
-        final String string;
-        if (offset < end) {
-            final StringBuilder text = new StringBuilder();
+        boolean escaped = false;
 
-            final char first = source.charAt(offset);
+        Exit:
+        while (offset < end) {
+            char c = source.charAt(offset);
             offset++;
 
-            // double quoted token
-            if ('"' == first) {
-                // read until terminated by unescaped double quote
-
-                char previous = 0;
-
-                Exit:
-                while (offset < end) {
-                    char c = source.charAt(offset);
-                    offset++;
-
-                    // previous character might have been terminating double quote or escaped double quote
-                    if ('"' == previous) {
-                        switch (c) {
-                            case '"': // escaped double quote
-                                text.append(c);
-                                previous = 0;
-                                break;
-                            case ',': // terminated double quote
-                                break Exit;
-                            default:
-                                throw new InvalidCharacterException(
-                                    source,
-                                    offset - 1
-                                );
-                        }
-                    } else {
-                        // terminating or escaping double quote
-                        if ('"' != c) {
-                            text.append(c);
-                        }
-                        previous = c;
-                    }
+            if (escaped) {
+                switch (c) {
+                    case '\\':
+                        break;
+                    case ',':
+                        break;
+                    default:
+                        throw new IOException("Unexpected backslash escape " + CharSequences.quoteIfChars(c));
                 }
-            } else {
-                final char terminator = StringDataInputDataOutput.DELIMITER_SEPARATED_VALUES_KIND.character();
-
-                // could be empty string
-                if(terminator != first) {
-                    text.append(first);
-
-                    // read until terminated by comma, no escaping
-                    while (offset < end) {
-                        final char c = source.charAt(offset);
-                        offset++;
-
-                        if (terminator == c) {
-                            break;
-                        }
-                        text.append(c);
-                    };
-                }
+                text.append(c);
+                escaped = false;
+                continue;
             }
 
-            this.offset = offset;
-            string = text.toString();
-        } else {
-            string = "";
+            switch (c) {
+                case '\\':
+                    escaped = true;
+                    break;
+                case ',': // unescaped comma means end of string.
+                    break Exit;
+                default:
+                    text.append(c);
+                    break;
+            }
         }
 
-        return string;
+        this.offset = offset;
+        return text.toString();
     }
 
     private final String source;

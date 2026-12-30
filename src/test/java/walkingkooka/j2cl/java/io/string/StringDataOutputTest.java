@@ -346,39 +346,7 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
     }
 
     @Test
-    public void testWriteUTFComma() {
-        this.writeAndCheck(
-            (sdo) -> sdo.writeUTF(","),
-            "\",\""
-        );
-    }
-
-    @Test
-    public void testWriteUTFCarriageReturn() {
-        this.writeAndCheck(
-            (sdo) -> sdo.writeUTF("\r"),
-            "\"\r\""
-        );
-    }
-
-    @Test
-    public void testWriteUTFDoubleQuote() {
-        this.writeAndCheck(
-            (sdo) -> sdo.writeUTF("\""),
-            "\"\"\"\""
-        );
-    }
-
-    @Test
-    public void testWriteUTFDoubleQuote2() {
-        this.writeAndCheck(
-            (sdo) -> sdo.writeUTF("hello\"world"),
-            "\"hello\"\"world\""
-        );
-    }
-
-    @Test
-    public void testWriteUTFSeveral() {
+    public void testWriteSeveralUTF() {
         this.writeAndCheck(
             (sdo) -> {
                 sdo.writeUTF("A");
@@ -390,26 +358,26 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
     }
 
     @Test
-    public void testWriteUTFSeveral2() {
+    public void testWriteSeveralUTF2() {
         this.writeAndCheck(
             (sdo) -> {
                 sdo.writeUTF("A");
                 sdo.writeUTF("\\");
                 sdo.writeUTF("C");
             },
-            "A,\\,C"
+            "A,\\\\,C"
         );
     }
 
     @Test
-    public void testWriteUTFSeveral3() {
+    public void testWriteSeveralUTF3() {
         this.writeAndCheck(
             (sdo) -> {
                 sdo.writeUTF("A");
                 sdo.writeUTF(",");
                 sdo.writeUTF("C");
             },
-            "A,\",\",C"
+            "A,\\,,C"
         );
     }
 
