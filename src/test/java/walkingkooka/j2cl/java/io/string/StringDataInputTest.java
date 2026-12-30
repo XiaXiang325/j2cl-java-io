@@ -19,9 +19,11 @@ package walkingkooka.j2cl.java.io.string;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
+import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 
 import java.io.IOException;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -607,7 +609,15 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
     }
 
     @Test
-    public void testReadUTF() throws IOException {
+    public void testReadUTFEmptyString() throws IOException {
+        this.readUTFAndCheck(
+            StringDataInput.with(","),
+            ""
+        );
+    }
+
+    @Test
+    public void testReadUTFOneCharacter() throws IOException {
         this.readUTFAndCheck(
             StringDataInput.with("A"),
             "A"
@@ -615,7 +625,7 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
     }
 
     @Test
-    public void testReadUTF2() throws IOException {
+    public void testReadUTFNonEmptyString() throws IOException {
         this.readUTFAndCheck(
             StringDataInput.with("ABC123"),
             "ABC123"
@@ -623,16 +633,80 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
     }
 
     @Test
-    public void testReadUTFWithEscaped() throws IOException {
+    public void testReadUTFQuoted() throws IOException {
         this.readUTFAndCheck(
-            StringDataInput.with("ABC\\,123"),
+            StringDataInput.with("\"ABC,123\""),
             "ABC,123"
         );
     }
 
     @Test
+    public void testReadUTFQuotedEscapedDoubleQuotes() throws IOException {
+        this.readUTFAndCheck(
+            StringDataInput.with("\"ABC\"\"123\""),
+            "ABC\"123"
+        );
+    }
+
+    @Test
+    public void testReadUTFUnquotedThenQuoted() throws IOException {
+        final StringDataInput stringDataInput = StringDataInput.with("a,\"b\"");
+
+        this.readUTFAndCheck(
+            stringDataInput,
+            "a"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "b"
+        );
+    }
+
+    @Test
+    public void testReadUTFQuotedThenUnquoted() throws IOException {
+        final StringDataInput stringDataInput = StringDataInput.with("\"a\",b");
+
+        this.readUTFAndCheck(
+            stringDataInput,
+            "a"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "b"
+        );
+    }
+
+    @Test
+    public void testReadUTFQuotedThenUnquoted2() throws IOException {
+        final StringDataInput stringDataInput = StringDataInput.with("\"ab\",cd");
+
+        this.readUTFAndCheck(
+            stringDataInput,
+            "ab"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "cd"
+        );
+    }
+
+    @Test
+    public void testReadUTFQuotedThenUnquoted3() throws IOException {
+        final StringDataInput stringDataInput = StringDataInput.with("\"a,b\",cd");
+
+        this.readUTFAndCheck(
+            stringDataInput,
+            "a,b"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "cd"
+        );
+    }
+
+    @Test
     public void testReadUTFSeveral() throws IOException {
-        final StringDataInput stringDataInput = StringDataInput.with("a,,bcd\\,efg");
+        final StringDataInput stringDataInput = StringDataInput.with("a,,\"cd\",\"ef,,g\",\"hello\"\"123\",999");
 
         this.readUTFAndCheck(
             stringDataInput,
@@ -644,7 +718,19 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
         );
         this.readUTFAndCheck(
             stringDataInput,
-            "bcd,efg"
+            "cd"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "ef,,g"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "hello\"123"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "999"
         );
     }
 
@@ -654,6 +740,37 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
             expected,
             stringDataInput.readUTF()
         );
+    }
+
+    // roundtrip........................................................................................................
+
+    @Test
+    public void testWriteAndRead() throws IOException {
+        final List<String> data = Lists.of(
+            "a",
+            "",
+            ",",
+            "\"Hello\"",
+            "before\"middle\"after"
+        );
+
+        final StringBuilder written = new StringBuilder();
+        final StringDataOutput stringDataOutput = StringDataOutput.with(written::append);
+
+        for(final String string : data) {
+            stringDataOutput.writeUTF(string);
+        }
+
+        final StringDataInput stringDataInput = StringDataInput.with(
+            written.toString()
+        );
+
+        for(final String string : data) {
+            this.readUTFAndCheck(
+                stringDataInput,
+                string
+            );
+        }
     }
 
     // toString.........................................................................................................

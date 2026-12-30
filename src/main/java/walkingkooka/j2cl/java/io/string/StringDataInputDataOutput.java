@@ -17,6 +17,7 @@
 
 package walkingkooka.j2cl.java.io.string;
 
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
 import walkingkooka.reflect.PublicStaticHelper;
 
 import java.io.DataInput;
@@ -27,6 +28,11 @@ public final class StringDataInputDataOutput implements PublicStaticHelper {
 
     final static char TRUE = '1';
     final static char FALSE = '0';
+
+    /**
+     * Used to write and read back {@link String} within a {@link StringDataInput} / {@link StringDataOutput} stream.
+     */
+    final static DelimiterSeparatedValuesKind<?> DELIMITER_SEPARATED_VALUES_KIND = DelimiterSeparatedValuesKind.COMMA;
 
     /**
      * {@see StringDataInput}
