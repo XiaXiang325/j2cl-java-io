@@ -29,6 +29,7 @@ final class StringDataOutput implements DataOutput {
 
     static StringDataOutput with(final Consumer<String> output) {
         Objects.requireNonNull(output, "output");
+
         return new StringDataOutput(output);
     }
 
@@ -48,7 +49,9 @@ final class StringDataOutput implements DataOutput {
     }
 
     @Override
-    public void write(final byte[] b, final int off, final int len) {
+    public void write(final byte[] b,
+                      final int off,
+                      final int len) {
         throw new UnsupportedOperationException();
     }
 
@@ -69,17 +72,26 @@ final class StringDataOutput implements DataOutput {
 
     @Override
     public void writeChar(final int v) {
-        this.writeString(String.valueOf((char) v), false); // assumes char not code point
+        this.writeString(
+            String.valueOf((char) v),
+            false
+        ); // assumes char not code point
     }
 
     @Override
     public void writeInt(final int v) {
-        this.writeString(Integer.toString(v), true);
+        this.writeString(
+            Integer.toString(v),
+            true
+        );
     }
 
     @Override
     public void writeLong(final long v) {
-        this.writeString(Long.toString(v), true);
+        this.writeString(
+            Long.toString(v),
+            true
+        );
     }
 
     @Override
@@ -89,8 +101,14 @@ final class StringDataOutput implements DataOutput {
 
     @Override
     public void writeDouble(final double v) {
-        this.writeString(Double.toString(v).replace(".0", ""),
-            true);
+        this.writeString(
+            Double.toString(v)
+                .replace(
+                    ".0",
+                    ""
+                ),
+            true
+        );
     }
 
     @Override
@@ -115,11 +133,12 @@ final class StringDataOutput implements DataOutput {
             true);
     }
 
-    private void writeString(final String s, final boolean required) {
+    private void writeString(final String s,
+                             final boolean separatorRequiredAfter) {
         if (this.separatorRequired) {
             this.output.accept(",");
         }
-        this.separatorRequired = required;
+        this.separatorRequired = separatorRequiredAfter;
 
         this.output.accept(s);
     }
