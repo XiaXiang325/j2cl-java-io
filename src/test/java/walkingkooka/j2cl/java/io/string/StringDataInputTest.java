@@ -661,7 +661,10 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
     @Test
     public void testToString() {
         final String source = "abc123";
-        this.toStringAndCheck(StringDataInput.with(source), source);
+        this.toStringAndCheck(
+            StringDataInput.with(source),
+            source
+        );
     }
 
     @Test
@@ -670,7 +673,11 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
         final StringDataInput data = StringDataInput.with(source);
         data.readBoolean();
         data.readBoolean();
-        this.toStringAndCheck(data, "abc123");
+
+        this.toStringAndCheck(
+            data,
+            "abc123"
+        );
     }
 
     @Test
@@ -679,7 +686,11 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
         final StringDataInput data = StringDataInput.with(source);
         data.readBoolean();
         data.readBoolean();
-        this.toStringAndCheck(data, "");
+
+        this.toStringAndCheck(
+            data,
+            ""
+        );
     }
 
     // Class............................................................................................................
