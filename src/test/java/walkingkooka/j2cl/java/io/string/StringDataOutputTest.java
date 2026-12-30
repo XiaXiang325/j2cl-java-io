@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 
-import java.io.IOException;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -31,142 +30,211 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
     ToStringTesting {
 
     @Test
-    public void testNullConsumerFails() {
-        assertThrows(NullPointerException.class, () -> StringDataOutput.with(null));
+    public void testWithNullConsumerFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> StringDataOutput.with(null)
+        );
     }
 
     @Test
     public void testWriteBoolean() {
-        this.writeAndCheck((sdo) -> sdo.writeBoolean(false), "0");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeBoolean(false),
+            "0"
+        );
     }
 
     @Test
     public void testWriteBoolean2() {
-        this.writeAndCheck((sdo) -> sdo.writeBoolean(true), "1");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeBoolean(true),
+            "1"
+        );
     }
 
     @Test
     public void testWriteSeveralBooleans() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeBoolean(true);
-            sdo.writeBoolean(false);
-            sdo.writeBoolean(true);
-        }, "101");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeBoolean(true);
+                sdo.writeBoolean(false);
+                sdo.writeBoolean(true);
+            },
+            "101"
+        );
     }
 
     @Test
     public void testWriteByte() {
-        this.writeAndCheck((sdo) -> sdo.writeByte((byte) 0), "0");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeByte((byte) 0),
+            "0"
+        );
     }
 
     @Test
     public void testWriteByte2() {
-        this.writeAndCheck((sdo) -> sdo.writeByte((byte) 255), "-1");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeByte((byte) 255),
+            "-1"
+        );
     }
 
     @Test
     public void testWriteByte3() {
-        this.writeAndCheck((sdo) -> sdo.writeByte((byte) 1), "1");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeByte((byte) 1),
+            "1"
+        );
     }
 
     @Test
     public void testWriteSeveralBytes() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeByte((byte) 1);
-            sdo.writeByte((byte) 2);
-            sdo.writeByte((byte) 34);
-        }, "1,2,34");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeByte((byte) 1);
+                sdo.writeByte((byte) 2);
+                sdo.writeByte((byte) 34);
+            },
+            "1,2,34"
+        );
     }
 
     @Test
     public void testWriteShort() {
-        this.writeAndCheck((sdo) -> sdo.writeShort((short) 0), "0");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeShort((short) 0),
+            "0"
+        );
     }
 
     @Test
     public void testWriteShort2() {
-        this.writeAndCheck((sdo) -> sdo.writeShort((short) 123), "123");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeShort((short) 123),
+            "123"
+        );
     }
 
     @Test
     public void testWriteShort3() {
-        this.writeAndCheck((sdo) -> sdo.writeShort((short) -1), "-1");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeShort((short) -1),
+            "-1"
+        );
     }
 
     @Test
     public void testWriteSeveralShorts() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeShort((short) 1);
-            sdo.writeShort((short) 2);
-            sdo.writeShort((short) 34);
-        }, "1,2,34");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeShort((short) 1);
+                sdo.writeShort((short) 2);
+                sdo.writeShort((short) 34);
+            },
+            "1,2,34"
+        );
     }
 
     @Test
     public void testWriteInt() {
-        this.writeAndCheck((sdo) -> sdo.writeInt((int) 0), "0");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeInt((int) 0),
+            "0"
+        );
     }
 
     @Test
     public void testWriteInt2() {
-        this.writeAndCheck((sdo) -> sdo.writeInt(-2), "-2");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeInt(-2),
+            "-2"
+        );
     }
 
     @Test
     public void testWriteInt3() {
-        this.writeAndCheck((sdo) -> sdo.writeInt(1), "1");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeInt(1),
+            "1"
+        );
     }
 
     @Test
     public void testWriteSeveralInts() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeInt(1);
-            sdo.writeInt(2);
-            sdo.writeInt(34);
-        }, "1,2,34");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeInt(1);
+                sdo.writeInt(2);
+                sdo.writeInt(34);
+            },
+            "1,2,34"
+        );
     }
 
     @Test
     public void testWriteLong() {
-        this.writeAndCheck((sdo) -> sdo.writeLong(0), "0");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeLong(0),
+            "0"
+        );
     }
 
     @Test
     public void testWriteLong2() {
-        this.writeAndCheck((sdo) -> sdo.writeLong(-2), "-2");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeLong(-2),
+            "-2"
+        );
     }
 
     @Test
     public void testWriteLong3() {
-        this.writeAndCheck((sdo) -> sdo.writeLong(1), "1");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeLong(1),
+            "1"
+        );
     }
 
     @Test
     public void testWriteSeveralLongs() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeLong(1L);
-            sdo.writeLong(2L);
-            sdo.writeLong(34L);
-        }, "1,2,34");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeLong(1L);
+                sdo.writeLong(2L);
+                sdo.writeLong(34L);
+            },
+            "1,2,34"
+        );
     }
 
     @Test
     public void testWriteFloat() {
-        this.writeAndCheck((sdo) -> sdo.writeFloat(1.25f), "1.25");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeFloat(1.25f),
+            "1.25"
+        );
     }
 
     @Test
     public void testWriteSeveralFloats() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeFloat(1);
-            sdo.writeFloat(2);
-            sdo.writeFloat(34.5f);
-        }, "1,2,34.5");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeFloat(1);
+                sdo.writeFloat(2);
+                sdo.writeFloat(34.5f);
+            },
+            "1,2,34.5"
+        );
     }
 
     @Test
     public void testWriteDouble() {
-        this.writeAndCheck((sdo) -> sdo.writeDouble(1.25), "1.25");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeDouble(1.25),
+            "1.25"
+        );
     }
 
     @Test
@@ -180,35 +248,50 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
 
     @Test
     public void testWriteChar() {
-        this.writeAndCheck((sdo) -> sdo.writeChar('A'), "A");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeChar('A'),
+            "A"
+        );
     }
 
     @Test
     public void testWriteCharBackslash() {
-        this.writeAndCheck((sdo) -> sdo.writeChar('\\'), "\\");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeChar('\\'),
+            "\\"
+        );
     }
 
     @Test
     public void testWriteCharComma() {
-        this.writeAndCheck((sdo) -> sdo.writeChar(','), ",");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeChar(','),
+            ","
+        );
     }
 
     @Test
     public void testWriteCharTab() {
-        this.writeAndCheck((sdo) -> sdo.writeChar('\t'), "\t");
+        this.writeAndCheck(
+            (sdo) -> sdo.writeChar('\t'),
+            "\t"
+        );
     }
 
     @Test
     public void testWriteSeveralChars() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeChar('A');
-            sdo.writeChar('B');
-            sdo.writeChar('C');
-        }, "ABC");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeChar('A');
+                sdo.writeChar('B');
+                sdo.writeChar('C');
+            },
+            "ABC"
+        );
     }
 
     @Test
-    public void testWriteAllChars() throws IOException {
+    public void testWriteAllChars() {
         final StringBuilder b = new StringBuilder();
         final StringDataOutput out = StringDataOutput.with(b::append);
         final StringBuilder expected = new StringBuilder();
@@ -219,90 +302,131 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
             expected.append(c);
         }
 
-        this.checkEquals(expected.toString(), b.toString());
+        this.toStringAndCheck(
+            b,
+            expected.toString()
+        );
     }
 
     private final static String STRING = "abc123";
 
     @Test
     public void testWriteBytes() {
-        this.writeAndCheck((sdo) -> sdo.writeBytes(STRING), STRING);
+        this.writeAndCheck(
+            (sdo) -> sdo.writeBytes(STRING),
+            STRING
+        );
     }
 
     @Test
     public void testWriteChars() {
-        this.writeAndCheck((sdo) -> sdo.writeChars(STRING), STRING);
+        this.writeAndCheck(
+            (sdo) -> sdo.writeChars(STRING),
+            STRING
+        );
     }
 
     @Test
-    public void testWriteUTFNullFails() {
-        assertThrows(NullPointerException.class, () -> StringDataOutput.with((s) -> {
-            throw new UnsupportedOperationException();
-        }).writeUTF(null));
+    public void testWriteUTFWithNullFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> StringDataOutput.with((s) -> {
+                    throw new UnsupportedOperationException();
+                }
+            ).writeUTF(null)
+        );
     }
 
     @Test
     public void testWriteUTF() {
-        this.writeAndCheck((sdo) -> sdo.writeUTF(STRING), STRING);
+        this.writeAndCheck(
+            (sdo) -> sdo.writeUTF(STRING),
+            STRING
+        );
     }
 
     @Test
     public void testWriteSeveralUTF() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeUTF("A");
-            sdo.writeUTF("B");
-            sdo.writeUTF("C");
-        }, "A,B,C");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeUTF("A");
+                sdo.writeUTF("B");
+                sdo.writeUTF("C");
+            },
+            "A,B,C"
+        );
     }
 
     @Test
     public void testWriteSeveralUTF2() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeUTF("A");
-            sdo.writeUTF("\\");
-            sdo.writeUTF("C");
-        }, "A,\\\\,C");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeUTF("A");
+                sdo.writeUTF("\\");
+                sdo.writeUTF("C");
+            },
+            "A,\\\\,C"
+        );
     }
 
     @Test
     public void testWriteSeveralUTF3() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeUTF("A");
-            sdo.writeUTF(",");
-            sdo.writeUTF("C");
-        }, "A,\\,,C");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeUTF("A");
+                sdo.writeUTF(",");
+                sdo.writeUTF("C");
+            },
+            "A,\\,,C"
+        );
     }
 
     @Test
     public void testWriteBooleanString() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeBoolean(true);
-            sdo.writeBoolean(false);
-            sdo.writeUTF("abc");
-        }, "10abc");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeBoolean(true);
+                sdo.writeBoolean(false);
+                sdo.writeUTF("abc");
+            },
+            "10abc"
+        );
     }
 
     @Test
     public void testWriteCharString() {
-        this.writeAndCheck((sdo) -> {
-            sdo.writeChar('A');
-            sdo.writeChar('B');
-            sdo.writeUTF("xyz");
-        }, "ABxyz");
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeChar('A');
+                sdo.writeChar('B');
+                sdo.writeUTF("xyz");
+            },
+            "ABxyz"
+        );
     }
 
-    private void writeAndCheck(final Consumer<StringDataOutput> dataOutput, final String expected) {
+    private void writeAndCheck(final Consumer<StringDataOutput> dataOutput,
+                               final String expected) {
         final StringBuilder text = new StringBuilder();
         final StringDataOutput stringDataOutput = StringDataOutput.with(text::append);
         dataOutput.accept(stringDataOutput);
-        this.checkEquals(expected, text.toString());
+
+        this.toStringAndCheck(
+            text,
+            expected
+        );
     }
+
+    // toString.........................................................................................................
 
     @Test
     public void testToString() {
         final Consumer<String> out = (s) -> {
         };
-        this.toStringAndCheck(StringDataOutput.with(out), out.toString());
+        this.toStringAndCheck(
+            StringDataOutput.with(out),
+            out.toString()
+        );
     }
 
     // Class............................................................................................................
