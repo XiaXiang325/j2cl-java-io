@@ -23,40 +23,61 @@ import walkingkooka.reflect.PackagePrivateClassTesting;
 
 import java.io.IOException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class StringDataInputTest implements PackagePrivateClassTesting<StringDataInput>,
     ToStringTesting {
 
     @Test
-    public void testNullSourceFails() {
-        assertThrows(NullPointerException.class, () -> StringDataInput.with(null));
+    public void testWithNullSourceFails() {
+        assertThrows(
+            NullPointerException.class,
+            () -> StringDataInput.with(null)
+        );
     }
 
     @Test
     public void testReadBoolean() throws IOException {
-        this.checkEquals(false, StringDataInput.with("0").readBoolean());
+        this.checkEquals(
+            false,
+            StringDataInput.with("0")
+                .readBoolean()
+        );
     }
 
     @Test
     public void testReadBoolean2() throws IOException {
-        this.checkEquals(true, StringDataInput.with("1").readBoolean());
+        this.checkEquals(
+            true,
+            StringDataInput.with("1")
+                .readBoolean()
+        );
     }
+
+    // readByte.........................................................................................................
 
     @Test
     public void testReadByte() throws IOException {
-        this.checkEquals((byte) 0, StringDataInput.with("00").readByte());
+        this.readByteAndCheck(
+            StringDataInput.with("00"),
+            (byte) 0
+        );
     }
 
     @Test
     public void testReadByte2() throws IOException {
-        this.checkEquals((byte) 1, StringDataInput.with("01").readByte());
+        this.readByteAndCheck(
+            StringDataInput.with("01"),
+            (byte) 1
+        );
     }
 
     @Test
     public void testReadByte3() throws IOException {
-        this.checkEquals((byte) -1, StringDataInput.with("-1").readByte());
+        this.readByteAndCheck(
+            StringDataInput.with("-1"),
+            (byte) -1
+        );
     }
 
     @Test
@@ -67,212 +88,583 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
         this.checkEquals((byte) 3, data.readByte());
     }
 
+    private void readByteAndCheck(final StringDataInput stringDataInput,
+                                  final byte expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readByte()
+        );
+    }
+
+    // readUnsignedByte.................................................................................................
+
     @Test
     public void testReadUnsignedByte() throws IOException {
-        this.checkEquals((byte) 0, (byte) StringDataInput.with("00").readUnsignedByte());
+        this.readUnsignedByteAndCheck(
+            StringDataInput.with("00"),
+            0
+        );
     }
 
     @Test
     public void testReadUnsignedByte2() throws IOException {
-        this.checkEquals((byte) 1, (byte) StringDataInput.with("1").readUnsignedByte());
+        this.readUnsignedByteAndCheck(
+            StringDataInput.with("1"),
+            1
+        );
     }
 
     @Test
     public void testReadUnsignedByte3() throws IOException {
-        this.checkEquals(0xff, StringDataInput.with("255").readUnsignedByte());
+        this.readUnsignedByteAndCheck(
+            StringDataInput.with("255"),
+            0xff
+        );
     }
 
     @Test
     public void testReadSeveralUnsignedBytes() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3");
-        this.checkEquals(1, data.readUnsignedByte());
-        this.checkEquals(2, data.readUnsignedByte());
-        this.checkEquals(3, data.readUnsignedByte());
+        final StringDataInput stringDataInput = StringDataInput.with("1,2,3");
+
+        this.readUnsignedByteAndCheck(
+            stringDataInput,
+            1
+        );
+        this.readUnsignedByteAndCheck(
+            stringDataInput,
+            2
+        );
+        this.readUnsignedByteAndCheck(
+            stringDataInput,
+            3
+        );
+    }
+
+    private void readUnsignedByteAndCheck(final StringDataInput stringDataInput,
+                                          final int expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readUnsignedByte()
+        );
     }
 
     @Test
     public void testReadUnsignedByteFails() {
-        assertThrows(IOException.class, () -> StringDataInput.with("-1").readUnsignedByte());
+        assertThrows(
+            IOException.class,
+            () -> StringDataInput.with("-1")
+                .readUnsignedByte()
+        );
     }
 
     @Test
     public void testReadUnsignedByteFails2() {
-        assertThrows(IOException.class, () -> StringDataInput.with("256").readUnsignedByte());
+        assertThrows(
+            IOException.class,
+            () -> StringDataInput.with("256")
+                .readUnsignedByte()
+        );
     }
+
+    // readShort........................................................................................................
 
     @Test
     public void testReadShort() throws IOException {
-        this.checkEquals((short) 0, StringDataInput.with("0").readShort());
+        this.readShortAndCheck(
+            StringDataInput.with("0"),
+            (short) 0
+        );
     }
 
     @Test
     public void testReadShort2() throws IOException {
-        this.checkEquals((short) 1, StringDataInput.with("1").readShort());
+        this.readShortAndCheck(
+            StringDataInput.with("1"),
+            (short) 1
+        );
     }
 
     @Test
     public void testReadShort3() throws IOException {
-        this.checkEquals((short) 123, StringDataInput.with("123").readShort());
+        this.readShortAndCheck(
+            StringDataInput.with("123"),
+            (short) 123
+        );
     }
 
     @Test
     public void testReadSeveralShorts() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3");
-        this.checkEquals((short) 1, data.readShort());
-        this.checkEquals((short) 2, data.readShort());
-        this.checkEquals((short) 3, data.readShort());
+        final StringDataInput stringDataInput = StringDataInput.with("1,2,3");
+
+        this.readShortAndCheck(
+            stringDataInput,
+            (short) 1
+        );
+        this.readShortAndCheck(
+            stringDataInput,
+            (short) 2
+        );
+        this.readShortAndCheck(
+            stringDataInput,
+            (short) 3
+        );
     }
 
-    @Test
-    public void testReadUnsignedShortFails() {
-        assertThrows(IOException.class, () -> StringDataInput.with("-1").readUnsignedShort());
+    private void readShortAndCheck(final StringDataInput stringDataInput,
+                                   final short expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readShort()
+        );
     }
 
-    @Test
-    public void testReadUnsignedShortFails2() {
-        assertThrows(IOException.class, () -> StringDataInput.with("65537").readUnsignedShort());
-    }
+    // readUnsignedShort................................................................................................
 
     @Test
     public void testReadUnsignedShort() throws IOException {
-        this.checkEquals(0, StringDataInput.with("0").readUnsignedShort());
+        this.readUnsignedShortAndCheck(
+            StringDataInput.with("00"),
+            0
+        );
     }
 
     @Test
     public void testReadUnsignedShort2() throws IOException {
-        this.checkEquals(1, StringDataInput.with("1").readUnsignedShort());
+        this.readUnsignedShortAndCheck(
+            StringDataInput.with("1"),
+            1
+        );
     }
 
     @Test
     public void testReadUnsignedShort3() throws IOException {
-        this.checkEquals(0xffff, StringDataInput.with("" + 0xffff).readUnsignedShort());
+        this.readUnsignedShortAndCheck(
+            StringDataInput.with("255"),
+            0xff
+        );
     }
 
     @Test
-    public void testReadSeveralUnsignedShort() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3");
-        this.checkEquals(1, data.readUnsignedByte());
-        this.checkEquals(2, data.readUnsignedByte());
-        this.checkEquals(3, data.readUnsignedByte());
+    public void testReadUnsignedShort0xffff() throws IOException {
+        this.readUnsignedShortAndCheck(
+            StringDataInput.with("" + 0xffff),
+            0xffff
+        );
     }
+
+    @Test
+    public void testReadSeveralUnsignedShorts() throws IOException {
+        final StringDataInput stringDataInput = StringDataInput.with("1,2,3");
+
+        this.readUnsignedShortAndCheck(
+            stringDataInput,
+            1
+        );
+        this.readUnsignedShortAndCheck(
+            stringDataInput,
+            2
+        );
+        this.readUnsignedShortAndCheck(
+            stringDataInput,
+            3
+        );
+    }
+
+    private void readUnsignedShortAndCheck(final StringDataInput stringDataInput,
+                                           final int expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readUnsignedShort()
+        );
+    }
+
+    @Test
+    public void testReadUnsignedShortFails() {
+        assertThrows(
+            IOException.class,
+            () -> StringDataInput.with("-1")
+                .readUnsignedShort()
+        );
+    }
+
+    @Test
+    public void testReadUnsignedShortFails2() {
+        assertThrows(
+            IOException.class,
+            () -> StringDataInput.with("65537")
+                .readUnsignedShort()
+        );
+    }
+
+    // readInt..........................................................................................................
 
     @Test
     public void testReadInt() throws IOException {
-        this.checkEquals((int) 0, StringDataInput.with("0").readInt());
+        this.readIntAndCheck(
+            StringDataInput.with("00"),
+            (int) 0
+        );
     }
 
     @Test
     public void testReadInt2() throws IOException {
-        this.checkEquals(1, StringDataInput.with("00000001").readInt());
+        this.readIntAndCheck(
+            StringDataInput.with("01"),
+            1
+        );
     }
 
     @Test
     public void testReadInt3() throws IOException {
-        this.checkEquals(123, StringDataInput.with("123").readInt());
+        this.readIntAndCheck(
+            StringDataInput.with("-1"),
+            -1
+        );
+    }
+
+    @Test
+    public void testReadIntMinValue() throws IOException {
+        this.readIntAndCheck(
+            StringDataInput.with("" + Integer.MIN_VALUE),
+            Integer.MIN_VALUE
+        );
+    }
+
+    @Test
+    public void testReadIntMaxValue() throws IOException {
+        this.readIntAndCheck(
+            StringDataInput.with("" + Integer.MAX_VALUE),
+            Integer.MAX_VALUE
+        );
     }
 
     @Test
     public void testReadSeveralInts() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3");
-        this.checkEquals(1, data.readInt());
-        this.checkEquals(2, data.readInt());
-        this.checkEquals(3, data.readInt());
+        final StringDataInput stringDataInput = StringDataInput.with("1,2,3");
+
+        this.readIntAndCheck(
+            stringDataInput,
+            1
+        );
+        this.readIntAndCheck(
+            stringDataInput,
+            2
+        );
+        this.readIntAndCheck(
+            stringDataInput,
+            3
+        );
     }
+
+    private void readIntAndCheck(final StringDataInput stringDataInput,
+                                 final int expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readInt()
+        );
+    }
+
+    // readLong........................................................................................................
 
     @Test
     public void testReadLong() throws IOException {
-        this.checkEquals(0L, StringDataInput.with("0").readLong());
+        this.readLongAndCheck(
+            StringDataInput.with("0"),
+            0
+        );
     }
 
     @Test
     public void testReadLong2() throws IOException {
-        this.checkEquals(1L, StringDataInput.with("1").readLong());
+        this.readLongAndCheck(
+            StringDataInput.with("1"),
+            1
+        );
     }
 
     @Test
-    public void testReadLong3() throws IOException {
-        this.checkEquals((long) 123, StringDataInput.with("123").readLong());
+    public void testReadLongMinValue() throws IOException {
+        this.readLongAndCheck(
+            StringDataInput.with("" + Long.MIN_VALUE),
+            Long.MIN_VALUE
+        );
+    }
+
+    @Test
+    public void testReadLongMaxValue() throws IOException {
+        this.readLongAndCheck(
+            StringDataInput.with("" + Long.MAX_VALUE),
+            Long.MAX_VALUE
+        );
     }
 
     @Test
     public void testReadSeveralLongs() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3");
-        this.checkEquals(1L, data.readLong());
-        this.checkEquals(2L, data.readLong());
-        this.checkEquals(3L, data.readLong());
+        final StringDataInput stringDataInput = StringDataInput.with("1,2,3");
+
+        this.readLongAndCheck(
+            stringDataInput,
+            1
+        );
+        this.readLongAndCheck(
+            stringDataInput,
+            2
+        );
+        this.readLongAndCheck(
+            stringDataInput,
+            3
+        );
     }
+
+    private void readLongAndCheck(final StringDataInput stringDataInput,
+                                  final long expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readLong()
+        );
+    }
+
+    // readFloat........................................................................................................
 
     @Test
     public void testReadFloat() throws IOException {
-        assertEquals(.125f, StringDataInput.with("0.125").readFloat(), 0.1f);
+        this.readFloatAndCheck(
+            StringDataInput.with("0"),
+            0
+        );
+    }
+
+    @Test
+    public void testReadFloat2() throws IOException {
+        this.readFloatAndCheck(
+            StringDataInput.with("1.5"),
+            1.5f
+        );
+    }
+
+    @Test
+    public void testReadFloat3() throws IOException {
+        this.readFloatAndCheck(
+            StringDataInput.with("-1.5"),
+            -1.5f
+        );
+    }
+
+    @Test
+    public void testReadFloatMinValue() throws IOException {
+        this.readFloatAndCheck(
+            StringDataInput.with("" + Float.MIN_VALUE),
+            Float.MIN_VALUE
+        );
+    }
+
+    @Test
+    public void testReadFloatMaxValue() throws IOException {
+        this.readFloatAndCheck(
+            StringDataInput.with("" + Float.MAX_VALUE),
+            Float.MAX_VALUE
+        );
     }
 
     @Test
     public void testReadSeveralFloats() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3.5");
-        assertEquals(1f, data.readFloat(), 0.1f);
-        assertEquals(2f, data.readFloat(), 0.1f);
-        assertEquals(3.5f, data.readFloat(), 0.1f);
+        final StringDataInput stringDataInput = StringDataInput.with("1.5,2.5,3.5");
+
+        this.readFloatAndCheck(
+            stringDataInput,
+            1.5f
+        );
+        this.readFloatAndCheck(
+            stringDataInput,
+            2.5f
+        );
+        this.readFloatAndCheck(
+            stringDataInput,
+            3.5f
+        );
     }
+
+    private void readFloatAndCheck(final StringDataInput stringDataInput,
+                                   final float expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readFloat()
+        );
+    }
+
+    // readDouble.......................................................................................................
 
     @Test
     public void testReadDouble() throws IOException {
-        assertEquals(.125, StringDataInput.with("0.125").readDouble(), 0.1);
+        this.readDoubleAndCheck(
+            StringDataInput.with("0"),
+            0
+        );
+    }
+
+    @Test
+    public void testReadDouble2() throws IOException {
+        this.readDoubleAndCheck(
+            StringDataInput.with("1.5"),
+            1.5
+        );
+    }
+
+    @Test
+    public void testReadDouble3() throws IOException {
+        this.readDoubleAndCheck(
+            StringDataInput.with("-1.5"),
+            -1.5
+        );
     }
 
     @Test
     public void testReadSeveralDoubles() throws IOException {
-        final StringDataInput data = StringDataInput.with("1,2,3.5");
-        assertEquals(1, data.readDouble(), 0.1);
-        assertEquals(2, data.readDouble(), 0.1);
-        assertEquals(3.5, data.readDouble(), 0.1);
+        final StringDataInput stringDataInput = StringDataInput.with("1.5,2.5,3.5");
+
+        this.readDoubleAndCheck(
+            stringDataInput,
+            1.5
+        );
+        this.readDoubleAndCheck(
+            stringDataInput,
+            2.5
+        );
+        this.readDoubleAndCheck(
+            stringDataInput,
+            3.5
+        );
     }
+
+    private void readDoubleAndCheck(final StringDataInput stringDataInput,
+                                    final double expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readDouble()
+        );
+    }
+
+    // readChar.........................................................................................................
 
     @Test
     public void testReadChar() throws IOException {
-        this.checkEquals('A', StringDataInput.with("A").readChar());
+        this.readCharAndCheck(
+            StringDataInput.with("A123"),
+            'A'
+        );
+    }
+
+    @Test
+    public void testReadCharCarriageReturn() throws IOException {
+        this.readCharAndCheck(
+            StringDataInput.with("\r123"),
+            '\r'
+        );
+    }
+
+    @Test
+    public void testReadCharNewLine() throws IOException {
+        this.readCharAndCheck(
+            StringDataInput.with("\n123"),
+            '\n'
+        );
     }
 
     @Test
     public void testReadSeveralChars() throws IOException {
-        final StringDataInput data = StringDataInput.with("ab,");
-        this.checkEquals('a', data.readChar());
-        this.checkEquals('b', data.readChar());
-        this.checkEquals(',', data.readChar());
+        final StringDataInput stringDataInput = StringDataInput.with("A\nC");
+
+        this.readCharAndCheck(
+            stringDataInput,
+            'A'
+        );
+        this.readCharAndCheck(
+            stringDataInput,
+            '\n'
+        );
+        this.readCharAndCheck(
+            stringDataInput,
+            'C'
+        );
     }
+
+    private void readCharAndCheck(final StringDataInput stringDataInput,
+                                  final char expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readChar()
+        );
+    }
+
+    // readUTF..........................................................................................................
 
     @Test
     public void testReadUTFEmpty() throws IOException {
-        this.checkEquals("", StringDataInput.with("").readUTF());
+        this.readUTFAndCheck(
+            StringDataInput.with(""),
+            ""
+        );
     }
 
     @Test
     public void testReadUTF() throws IOException {
-        this.checkEquals("A", StringDataInput.with("A").readUTF());
+        this.readUTFAndCheck(
+            StringDataInput.with("A"),
+            "A"
+        );
     }
 
     @Test
     public void testReadUTF2() throws IOException {
-        this.checkEquals("ABC123", StringDataInput.with("ABC123").readUTF());
+        this.readUTFAndCheck(
+            StringDataInput.with("ABC123"),
+            "ABC123"
+        );
     }
 
     @Test
     public void testReadUTFWithEscaped() throws IOException {
-        this.checkEquals("ABC,123", StringDataInput.with("ABC\\,123").readUTF());
+        this.readUTFAndCheck(
+            StringDataInput.with("ABC\\,123"),
+            "ABC,123"
+        );
     }
 
     @Test
-    public void testReadSeveralUTFs() throws IOException {
-        final StringDataInput data = StringDataInput.with("a,,bcd\\,efg");
-        this.checkEquals("a", data.readUTF());
-        this.checkEquals("", data.readUTF());
-        this.checkEquals("bcd,efg", data.readUTF());
+    public void testReadUTFSeveral() throws IOException {
+        final StringDataInput stringDataInput = StringDataInput.with("a,,bcd\\,efg");
+
+        this.readUTFAndCheck(
+            stringDataInput,
+            "a"
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            ""
+        );
+        this.readUTFAndCheck(
+            stringDataInput,
+            "bcd,efg"
+        );
     }
+
+    private void readUTFAndCheck(final StringDataInput stringDataInput,
+                                 final String expected) throws IOException {
+        this.checkEquals(
+            expected,
+            stringDataInput.readUTF()
+        );
+    }
+
+    // toString.........................................................................................................
 
     @Test
     public void testToString() {
         final String source = "abc123";
-        this.toStringAndCheck(StringDataInput.with(source), source);
+        this.toStringAndCheck(
+            StringDataInput.with(source),
+            source
+        );
     }
 
     @Test
@@ -281,7 +673,11 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
         final StringDataInput data = StringDataInput.with(source);
         data.readBoolean();
         data.readBoolean();
-        this.toStringAndCheck(data, "abc123");
+
+        this.toStringAndCheck(
+            data,
+            "abc123"
+        );
     }
 
     @Test
@@ -290,7 +686,11 @@ public final class StringDataInputTest implements PackagePrivateClassTesting<Str
         final StringDataInput data = StringDataInput.with(source);
         data.readBoolean();
         data.readBoolean();
-        this.toStringAndCheck(data, "");
+
+        this.toStringAndCheck(
+            data,
+            ""
+        );
     }
 
     // Class............................................................................................................
