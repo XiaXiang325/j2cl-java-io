@@ -68,7 +68,7 @@ final class StringDataInput implements DataInput {
                 booleanValue = true;
                 break;
             default:
-                throw new IOException("Bad boolean value " + charValue);
+                throw new IOException("Invalid boolean value " + CharSequences.quoteIfChars(charValue));
         }
 
         return booleanValue;
