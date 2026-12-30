@@ -19,8 +19,7 @@ package walkingkooka.j2cl.java.io.string;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.ToStringTesting;
-import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
 import java.io.IOException;
 import java.util.function.Consumer;
@@ -28,7 +27,8 @@ import java.util.function.Consumer;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
-public final class StringDataOutputTest implements ClassTesting2<StringDataOutput>, ToStringTesting {
+public final class StringDataOutputTest implements PackagePrivateClassTesting<StringDataOutput>,
+    ToStringTesting {
 
     @Test
     public void testNullConsumerFails() {
@@ -305,16 +305,10 @@ public final class StringDataOutputTest implements ClassTesting2<StringDataOutpu
         this.toStringAndCheck(StringDataOutput.with(out), out.toString());
     }
 
-
-    // ClassTesting2....................................................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<StringDataOutput> type() {
         return StringDataOutput.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 }
