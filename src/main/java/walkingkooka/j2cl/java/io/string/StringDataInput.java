@@ -61,10 +61,10 @@ final class StringDataInput implements DataInput {
         final boolean booleanValue;
         final char charValue = this.readChar();
         switch (charValue) {
-            case '0':
+            case StringDataInputDataOutput.FALSE:
                 booleanValue = false;
                 break;
-            case '1':
+            case StringDataInputDataOutput.TRUE:
                 booleanValue = true;
                 break;
             default:

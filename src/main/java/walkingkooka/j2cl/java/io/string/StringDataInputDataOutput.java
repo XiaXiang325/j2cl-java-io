@@ -25,6 +25,9 @@ import java.util.function.Consumer;
 
 public final class StringDataInputDataOutput implements PublicStaticHelper {
 
+    final static char TRUE = '1';
+    final static char FALSE = '0';
+
     /**
      * {@see StringDataInput}
      */

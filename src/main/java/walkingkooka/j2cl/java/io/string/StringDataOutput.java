@@ -57,7 +57,11 @@ final class StringDataOutput implements DataOutput {
 
     @Override
     public void writeBoolean(final boolean v) {
-        this.writeChar(v ? '1' : '0');
+        this.writeChar(
+            v ?
+                StringDataInputDataOutput.TRUE :
+                StringDataInputDataOutput.FALSE
+        );
     }
 
     @Override
