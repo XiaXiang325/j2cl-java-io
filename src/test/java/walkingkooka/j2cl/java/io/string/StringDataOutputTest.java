@@ -136,15 +136,24 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
 
     @Test
     public void testWriteByteArrayInvalidRangeFailsBeforeWriting() {
+        this.writeByteArrayInvalidRangeAndCheck(-1, 1, "Invalid offset -1 (expected 0 to 2)");
+        this.writeByteArrayInvalidRangeAndCheck(3, 0, "Invalid offset 3 (expected 0 to 2)");
+        this.writeByteArrayInvalidRangeAndCheck(0, -1, "Invalid length -1 (expected 0 to 2)");
+        this.writeByteArrayInvalidRangeAndCheck(1, 2, "Invalid length 2 (expected 0 to 1)");
+        this.writeByteArrayInvalidRangeAndCheck(1, Integer.MAX_VALUE, "Invalid length 2147483647 (expected 0 to 1)");
+    }
+
+    private void writeByteArrayInvalidRangeAndCheck(final int off,
+                                                    final int len,
+                                                    final String expectedMessage) {
         this.writeAndCheck(
-            (sdo) -> {
-                final byte[] bytes = {1, 2};
-                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, -1, 1));
-                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 0, -1));
-                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 3, 0));
-                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 1, 2));
-                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 1, Integer.MAX_VALUE));
-            },
+            (sdo) -> this.checkEquals(
+                expectedMessage,
+                assertThrows(
+                    IndexOutOfBoundsException.class,
+                    () -> sdo.write(new byte[]{1, 2}, off, len)
+                ).getMessage()
+            ),
             ""
         );
     }
@@ -153,8 +162,20 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
     public void testWriteByteArrayNullFails() {
         this.writeAndCheck(
             (sdo) -> {
-                assertThrows(NullPointerException.class, () -> sdo.write(null));
-                assertThrows(NullPointerException.class, () -> sdo.write(null, 0, 0));
+                this.checkEquals(
+                    "bytes",
+                    assertThrows(
+                        NullPointerException.class,
+                        () -> sdo.write(null)
+                    ).getMessage()
+                );
+                this.checkEquals(
+                    "bytes",
+                    assertThrows(
+                        NullPointerException.class,
+                        () -> sdo.write(null, 0, 0)
+                    ).getMessage()
+                );
             },
             ""
         );
