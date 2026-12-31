@@ -102,6 +102,65 @@ public final class StringDataOutputTest implements PackagePrivateClassTesting<St
     }
 
     @Test
+    public void testWriteByteArray() {
+        this.writeAndCheck(
+            (sdo) -> sdo.write(new byte[]{Byte.MIN_VALUE, -1, 0, Byte.MAX_VALUE}),
+            "-128,-1,0,127"
+        );
+    }
+
+    @Test
+    public void testWriteByteArrayRange() {
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.writeInt(12);
+                sdo.write(new byte[]{1, 2, -3, 4}, 1, 2);
+                sdo.writeBoolean(true);
+            },
+            "12,2,-3,1"
+        );
+    }
+
+    @Test
+    public void testWriteByteArrayEmpty() {
+        this.writeAndCheck(
+            (sdo) -> {
+                sdo.write(new byte[0]);
+                sdo.writeChar('A');
+                sdo.write(new byte[1], 1, 0);
+                sdo.writeByte(2);
+            },
+            "A2"
+        );
+    }
+
+    @Test
+    public void testWriteByteArrayInvalidRangeFailsBeforeWriting() {
+        this.writeAndCheck(
+            (sdo) -> {
+                final byte[] bytes = {1, 2};
+                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, -1, 1));
+                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 0, -1));
+                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 3, 0));
+                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 1, 2));
+                assertThrows(IndexOutOfBoundsException.class, () -> sdo.write(bytes, 1, Integer.MAX_VALUE));
+            },
+            ""
+        );
+    }
+
+    @Test
+    public void testWriteByteArrayNullFails() {
+        this.writeAndCheck(
+            (sdo) -> {
+                assertThrows(NullPointerException.class, () -> sdo.write(null));
+                assertThrows(NullPointerException.class, () -> sdo.write(null, 0, 0));
+            },
+            ""
+        );
+    }
+
+    @Test
     public void testWriteShort() {
         this.writeAndCheck(
             (sdo) -> sdo.writeShort((short) 0),

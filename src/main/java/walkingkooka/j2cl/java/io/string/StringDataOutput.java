@@ -64,14 +64,25 @@ final class StringDataOutput implements DataOutput {
 
     @Override
     public void write(final byte[] b) {
-        throw new UnsupportedOperationException();
+        this.write(
+            b,
+            0,
+            b.length
+        );
     }
 
     @Override
     public void write(final byte[] b,
                       final int off,
                       final int len) {
-        throw new UnsupportedOperationException();
+        final int size = b.length;
+        if (off < 0 || len < 0 || off > size - len) {
+            throw new IndexOutOfBoundsException();
+        }
+        final int end = off + len;
+        for (int i = off; i < end; i++) {
+            this.writeByte(b[i]);
+        }
     }
 
     @Override
